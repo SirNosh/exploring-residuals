@@ -1,0 +1,160 @@
+# Skip Weight Sweep Configuration (Phase 1C)
+# Core dataset: 31 experiments across depth × skip_weight combinations
+
+common:
+  epochs: 200
+  batch_size: 128
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 5e-4
+  optimizer: SGD
+  lr_schedule: MultiStepLR
+  lr_milestones: [100, 150]
+  lr_gamma: 0.1
+  dataset: CIFAR-10
+
+# Theoretical optimal skip weights by depth:
+# L=9:  α_opt = 1/√9 = 0.333
+# L=15: α_opt = 1/√15 = 0.258
+# L=27: α_opt = 1/√27 = 0.192
+# L=54: α_opt = 1/√54 = 0.136
+
+experiments:
+  # Depth = 9 (ResNet-20) - 5 experiments
+  - id: E9-025
+    architecture: resnet
+    num_blocks: 9
+    skip_weight: 0.25
+    
+  - id: E9-050
+    architecture: resnet
+    num_blocks: 9
+    skip_weight: 0.5
+    
+  - id: E9-100
+    architecture: resnet
+    num_blocks: 9
+    skip_weight: 1.0
+    
+  - id: E9-150
+    architecture: resnet
+    num_blocks: 9
+    skip_weight: 1.5
+    
+  - id: E9-200
+    architecture: resnet
+    num_blocks: 9
+    skip_weight: 2.0
+
+  # Depth = 15 (ResNet-32) - 7 experiments
+  - id: E15-010
+    architecture: resnet
+    num_blocks: 15
+    skip_weight: 0.1
+    
+  - id: E15-025
+    architecture: resnet
+    num_blocks: 15
+    skip_weight: 0.25
+    
+  - id: E15-050
+    architecture: resnet
+    num_blocks: 15
+    skip_weight: 0.5
+    
+  - id: E15-075
+    architecture: resnet
+    num_blocks: 15
+    skip_weight: 0.75
+    
+  - id: E15-125
+    architecture: resnet
+    num_blocks: 15
+    skip_weight: 1.25
+    
+  - id: E15-150
+    architecture: resnet
+    num_blocks: 15
+    skip_weight: 1.5
+    
+  - id: E15-200
+    architecture: resnet
+    num_blocks: 15
+    skip_weight: 2.0
+
+  # Depth = 27 (ResNet-56) - 8 experiments (PRIORITY)
+  - id: E27-010
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 0.1
+    
+  - id: E27-025
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 0.25
+    
+  - id: E27-050
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 0.5
+    
+  - id: E27-075
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 0.75
+    
+  - id: E27-100
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 1.0
+    
+  - id: E27-125
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 1.25
+    
+  - id: E27-150
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 1.5
+    
+  - id: E27-200
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 2.0
+
+  # Depth = 54 (ResNet-110) - 7 experiments
+  - id: E54-025
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: 0.25
+    
+  - id: E54-050
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: 0.5
+    
+  - id: E54-075
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: 0.75
+    
+  - id: E54-100
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: 1.0
+    
+  - id: E54-125
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: 1.25
+    
+  - id: E54-150
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: 1.5
+    
+  - id: E54-200
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: 2.0

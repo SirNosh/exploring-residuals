@@ -1,0 +1,57 @@
+# Validation Experiments Configuration (Phase 3)
+# Validate α ≈ 1/√L on new depths not seen during sweep
+
+common:
+  epochs: 200
+  batch_size: 128
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 5e-4
+  optimizer: SGD
+  lr_schedule: MultiStepLR
+  lr_milestones: [100, 150]
+  lr_gamma: 0.1
+  dataset: CIFAR-10
+
+# Validation depths and predictions:
+# L=21: α_opt = 1/√21 ≈ 0.218, test [0.16, 0.218, 0.28]
+# L=42: α_opt = 1/√42 ≈ 0.154, test [0.12, 0.154, 0.20]
+
+experiments:
+  # Depth = 21 (7 blocks per stage)
+  - id: V-21-160
+    architecture: resnet
+    num_blocks: 21
+    skip_weight: 0.16
+    description: "Validation L=21, below predicted optimal"
+    
+  - id: V-21-218
+    architecture: resnet
+    num_blocks: 21
+    skip_weight: 0.218
+    description: "Validation L=21, at predicted optimal"
+    
+  - id: V-21-280
+    architecture: resnet
+    num_blocks: 21
+    skip_weight: 0.28
+    description: "Validation L=21, above predicted optimal"
+
+  # Depth = 42 (14 blocks per stage)
+  - id: V-42-120
+    architecture: resnet
+    num_blocks: 42
+    skip_weight: 0.12
+    description: "Validation L=42, below predicted optimal"
+    
+  - id: V-42-154
+    architecture: resnet
+    num_blocks: 42
+    skip_weight: 0.154
+    description: "Validation L=42, at predicted optimal"
+    
+  - id: V-42-200
+    architecture: resnet
+    num_blocks: 42
+    skip_weight: 0.20
+    description: "Validation L=42, above predicted optimal"

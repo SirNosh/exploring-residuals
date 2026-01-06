@@ -1,0 +1,7 @@
+{"time":"2026-01-06T12:18:52.403092+05:30","level":"INFO","msg":"stream: starting","core version":"0.23.1"}
+{"time":"2026-01-06T12:18:53.914584+05:30","level":"INFO","msg":"stream: created new stream","id":"epdgdwhh"}
+{"time":"2026-01-06T12:18:53.915442+05:30","level":"INFO","msg":"handler: started","stream_id":"epdgdwhh"}
+{"time":"2026-01-06T12:18:53.915892+05:30","level":"INFO","msg":"writer: started","stream_id":"epdgdwhh"}
+{"time":"2026-01-06T12:18:53.916159+05:30","level":"INFO","msg":"stream: started","id":"epdgdwhh"}
+{"time":"2026-01-06T12:18:53.917023+05:30","level":"INFO","msg":"sender: started","stream_id":"epdgdwhh"}
+{"time":"2026-01-06T12:19:06.42657+05:30","level":"INFO","msg":"stream: closing","id":"epdgdwhh"}

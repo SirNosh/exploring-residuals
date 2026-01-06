@@ -1,0 +1,130 @@
+# Schedules Configuration (Phase 4)
+# Fixed Schedules vs Learned Skip Weights
+# 16 experiments: 8 configurations × 2 depths (27, 54)
+
+common:
+  epochs: 200
+  batch_size: 128
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 5e-4
+  optimizer: SGD
+  lr_schedule: MultiStepLR
+  lr_milestones: [100, 150]
+  lr_gamma: 0.1
+  dataset: CIFAR-10
+
+# Schedule configurations:
+# B1: Uniform optimal (α = 1/√L)
+# B2: Standard (α = 1.0)
+# B3: Learned (LayerScale-style)
+# S1: Linear increase (0.1 → 2.0)
+# S2: Linear decrease (2.0 → 0.1)
+# S3: U-shaped (high at ends, low in middle)
+# S4: Exponential decay
+# S5: Inverse depth scaling (1/√(L-i))
+
+experiments:
+  # Depth = 27 (ResNet-56)
+  - id: B1-27
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: optimal  # Will compute 1/√27 = 0.192
+    schedule_type: uniform_optimal
+    description: "Uniform optimal α=1/√L for L=27"
+    
+  - id: B2-27
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 1.0
+    schedule_type: standard
+    description: "Standard ResNet α=1.0 for L=27"
+    
+  - id: B3-27
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: learned
+    schedule_type: learned
+    description: "LayerScale-style learned α for L=27"
+    
+  - id: S1-27
+    architecture: resnet
+    num_blocks: 27
+    skip_weight_schedule: linear_increase
+    description: "Linear increase 0.1→2.0 for L=27"
+    
+  - id: S2-27
+    architecture: resnet
+    num_blocks: 27
+    skip_weight_schedule: linear_decrease
+    description: "Linear decrease 2.0→0.1 for L=27"
+    
+  - id: S3-27
+    architecture: resnet
+    num_blocks: 27
+    skip_weight_schedule: u_shaped
+    description: "U-shaped schedule for L=27"
+    
+  - id: S4-27
+    architecture: resnet
+    num_blocks: 27
+    skip_weight_schedule: exponential_decay
+    description: "Exponential decay for L=27"
+    
+  - id: S5-27
+    architecture: resnet
+    num_blocks: 27
+    skip_weight_schedule: inverse_depth
+    description: "Inverse depth 1/√(L-i) for L=27"
+
+  # Depth = 54 (ResNet-110)
+  - id: B1-54
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: optimal  # Will compute 1/√54 = 0.136
+    schedule_type: uniform_optimal
+    description: "Uniform optimal α=1/√L for L=54"
+    
+  - id: B2-54
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: 1.0
+    schedule_type: standard
+    description: "Standard ResNet α=1.0 for L=54"
+    
+  - id: B3-54
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: learned
+    schedule_type: learned
+    description: "LayerScale-style learned α for L=54"
+    
+  - id: S1-54
+    architecture: resnet
+    num_blocks: 54
+    skip_weight_schedule: linear_increase
+    description: "Linear increase 0.1→2.0 for L=54"
+    
+  - id: S2-54
+    architecture: resnet
+    num_blocks: 54
+    skip_weight_schedule: linear_decrease
+    description: "Linear decrease 2.0→0.1 for L=54"
+    
+  - id: S3-54
+    architecture: resnet
+    num_blocks: 54
+    skip_weight_schedule: u_shaped
+    description: "U-shaped schedule for L=54"
+    
+  - id: S4-54
+    architecture: resnet
+    num_blocks: 54
+    skip_weight_schedule: exponential_decay
+    description: "Exponential decay for L=54"
+    
+  - id: S5-54
+    architecture: resnet
+    num_blocks: 54
+    skip_weight_schedule: inverse_depth
+    description: "Inverse depth 1/√(L-i) for L=54"

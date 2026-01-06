@@ -1,0 +1,39 @@
+{
+  "os": "macOS-26.0.1-arm64-arm-64bit",
+  "python": "CPython 3.12.9",
+  "startedAt": "2026-01-05T19:49:27.640457Z",
+  "args": [
+    "--exp_id",
+    "P-20",
+    "--epochs",
+    "1"
+  ],
+  "program": "/Users/nosh/Residuals/gradient-flow-research/run_experiments.py",
+  "codePath": "gradient-flow-research/run_experiments.py",
+  "codePathLocal": "gradient-flow-research/run_experiments.py",
+  "email": "devyas17272@gmail.com",
+  "root": "/Users/nosh/Residuals/results",
+  "host": "MacBook-Air-2.local",
+  "executable": "/Users/nosh/miniconda/bin/python",
+  "cpu_count": 8,
+  "cpu_count_logical": 8,
+  "disk": {
+    "/": {
+      "total": "245107195904",
+      "used": "214084947968"
+    }
+  },
+  "memory": {
+    "total": "17179869184"
+  },
+  "apple": {
+    "name": "Apple M3",
+    "ecpuCores": 4,
+    "pcpuCores": 4,
+    "gpuCores": 8,
+    "memoryGb": 16,
+    "swapTotalBytes": "13958643712",
+    "ramTotalBytes": "17179869184"
+  },
+  "writerId": "yor1ssinwpvup2afnqpdd8e20if7ltbz"
+}

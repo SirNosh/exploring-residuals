@@ -1,0 +1,66 @@
+# Baseline Experiments Configuration (Phase 1A + 1B)
+# Phase 1A: Plain Networks (no skip connections)
+# Phase 1B: Standard ResNets (α = 1.0)
+
+common:
+  epochs: 200
+  batch_size: 128
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 5e-4
+  optimizer: SGD
+  lr_schedule: MultiStepLR
+  lr_milestones: [100, 150]
+  lr_gamma: 0.1
+  dataset: CIFAR-10
+
+experiments:
+  # Phase 1A: Plain Networks (α = 0.0)
+  - id: P-20
+    architecture: plain
+    num_blocks: 9
+    skip_weight: 0.0
+    description: "Plain CNN-20 (9 blocks, no skip connections)"
+    
+  - id: P-32
+    architecture: plain
+    num_blocks: 15
+    skip_weight: 0.0
+    description: "Plain CNN-32 (15 blocks, no skip connections)"
+    
+  - id: P-56
+    architecture: plain
+    num_blocks: 27
+    skip_weight: 0.0
+    description: "Plain CNN-56 (27 blocks, no skip connections)"
+    
+  - id: P-110
+    architecture: plain
+    num_blocks: 54
+    skip_weight: 0.0
+    description: "Plain CNN-110 (54 blocks, no skip connections)"
+
+  # Phase 1B: Standard ResNets (α = 1.0)
+  - id: R-20-1
+    architecture: resnet
+    num_blocks: 9
+    skip_weight: 1.0
+    description: "ResNet-20 (9 blocks, standard α=1.0)"
+    
+  - id: R-32-1
+    architecture: resnet
+    num_blocks: 15
+    skip_weight: 1.0
+    description: "ResNet-32 (15 blocks, standard α=1.0)"
+    
+  - id: R-56-1
+    architecture: resnet
+    num_blocks: 27
+    skip_weight: 1.0
+    description: "ResNet-56 (27 blocks, standard α=1.0)"
+    
+  - id: R-110-1
+    architecture: resnet
+    num_blocks: 54
+    skip_weight: 1.0
+    description: "ResNet-110 (54 blocks, standard α=1.0)"

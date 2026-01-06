@@ -1,0 +1,31 @@
+Measuring initial gradient flow...
+Warming up Batch Norm...
+/Users/nosh/miniconda/lib/python3.12/site-packages/torch/utils/data/dataloader.py:684: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+Measuring gradient flow at iteration 100...
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x109509e40>
+Traceback (most recent call last):
+  File "/Users/nosh/miniconda/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 1664, in __del__
+    self._shutdown_workers()
+  File "/Users/nosh/miniconda/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 1628, in _shutdown_workers
+    w.join(timeout=_utils.MP_STATUS_CHECK_INTERVAL)
+  File "/Users/nosh/miniconda/lib/python3.12/multiprocessing/process.py", line 149, in join
+    res = self._popen.wait(timeout)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nosh/miniconda/lib/python3.12/multiprocessing/popen_fork.py", line 40, in wait
+    if not wait([self.sentinel], timeout):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nosh/miniconda/lib/python3.12/multiprocessing/connection.py", line 1136, in wait
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nosh/miniconda/lib/python3.12/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt:
+Warning: Failed to save initial measurements to JSON: Circular reference detected
+measuring gradient flow at Iteration 0 (true initialization)...
+/Users/nosh/miniconda/lib/python3.12/site-packages/torch/utils/data/dataloader.py:684: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+Starting training for 1 epochs...
+Epoch   0: Train Acc:  35.59% | Test Acc:  41.03% | Best:  41.03% | Time: 242.7s
+Warning: Failed to save results to JSON: Circular reference detected

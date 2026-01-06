@@ -1,0 +1,73 @@
+_wandb:
+    value:
+        cli_version: 0.23.1
+        e:
+            81eaoz343tjchw75t4d1o68q8xdp8zsg:
+                apple:
+                    ecpuCores: 4
+                    gpuCores: 8
+                    memoryGb: 16
+                    name: Apple M3
+                    pcpuCores: 4
+                    ramTotalBytes: "17179869184"
+                    swapTotalBytes: "13958643712"
+                args:
+                    - --exp_id
+                    - E27-125
+                codePath: gradient-flow-research/run_experiments.py
+                codePathLocal: gradient-flow-research/run_experiments.py
+                cpu_count: 8
+                cpu_count_logical: 8
+                disk:
+                    /:
+                        total: "245107195904"
+                        used: "213794684928"
+                email: devyas17272@gmail.com
+                executable: /Users/nosh/miniconda/bin/python
+                host: MacBook-Air-2.local
+                memory:
+                    total: "17179869184"
+                os: macOS-26.0.1-arm64-arm-64bit
+                program: /Users/nosh/Residuals/gradient-flow-research/run_experiments.py
+                python: CPython 3.12.9
+                root: /Users/nosh/Residuals/results
+                startedAt: "2026-01-06T06:48:51.999531Z"
+                writerId: 81eaoz343tjchw75t4d1o68q8xdp8zsg
+        m: []
+        python_version: 3.12.9
+        t:
+            "1":
+                - 1
+                - 41
+                - 105
+            "2":
+                - 1
+                - 41
+                - 105
+            "3":
+                - 13
+                - 16
+            "4": 3.12.9
+            "5": 0.23.1
+            "10":
+                - 20
+            "12": 0.23.1
+            "13": darwin-arm64
+architecture:
+    value: resnet
+batch_size:
+    value: 128
+epochs:
+    value: 200
+lr:
+    value: 0.1
+momentum:
+    value: 0.9
+name:
+    value: E27-125
+num_blocks:
+    value: 27
+skip_weight:
+    value: 1.25
+weight_decay:
+    value: 0.0005

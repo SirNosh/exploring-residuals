@@ -1,0 +1,36 @@
+  3%|███▎                                                                                                      | 5.37M/170M [00:10<05:07, 537kB/s]
+Traceback (most recent call last):
+  File "/Users/nosh/Residuals/gradient-flow-research/run_experiments.py", line 412, in <module>
+    run_experiment(args.exp_id, args.device, args.epochs)
+  File "/Users/nosh/Residuals/gradient-flow-research/run_experiments.py", line 276, in run_experiment
+    train_model(
+  File "/Users/nosh/Residuals/gradient-flow-research/src/train/trainer.py", line 270, in train_model
+    trainloader, testloader = get_cifar10_loaders(batch_size)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nosh/Residuals/gradient-flow-research/src/train/trainer.py", line 119, in get_cifar10_loaders
+    trainset = torchvision.datasets.CIFAR10(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nosh/miniconda/lib/python3.12/site-packages/torchvision/datasets/cifar.py", line 66, in __init__
+    self.download()
+  File "/Users/nosh/miniconda/lib/python3.12/site-packages/torchvision/datasets/cifar.py", line 139, in download
+    download_and_extract_archive(self.url, self.root, filename=self.filename, md5=self.tgz_md5)
+  File "/Users/nosh/miniconda/lib/python3.12/site-packages/torchvision/datasets/utils.py", line 388, in download_and_extract_archive
+    download_url(url, download_root, filename, md5)
+  File "/Users/nosh/miniconda/lib/python3.12/site-packages/torchvision/datasets/utils.py", line 127, in download_url
+    _urlretrieve(url, fpath)
+  File "/Users/nosh/miniconda/lib/python3.12/site-packages/torchvision/datasets/utils.py", line 30, in _urlretrieve
+    while chunk := response.read(chunk_size):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nosh/miniconda/lib/python3.12/http/client.py", line 479, in read
+    s = self.fp.read(amt)
+        ^^^^^^^^^^^^^^^^^
+  File "/Users/nosh/miniconda/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nosh/miniconda/lib/python3.12/ssl.py", line 1251, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nosh/miniconda/lib/python3.12/ssl.py", line 1103, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
